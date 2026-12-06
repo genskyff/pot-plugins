@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [1.34.0](https://github.com/genskyff/pot-plugins/releases/tag/1.34.0) - 2026-12-06
+
+### 新增
+
+- Z.ai 翻译与文字识别插件（`translate-zai`、`recognize-zai`）的「模型」下拉新增预设 `glm-5.4`；默认模型仍为 `glm-5.3-flash`（`3f0486c`，@genskyff）。
+
+### 变更
+
+- Claude 翻译与文字识别插件（`translate-claude`、`recognize-claude`）的请求头 `anthropic-version` 由 `2023-06-01` 改为 `2026-10-21`。在该版本下，「自定义请求体（JSON）」中的 `temperature`、`top_p`、`top_k` 会被接口以 HTTP 400 拒绝，插件报错 `Http Status: 400`；升级前请从自定义请求体中删除这些字段（[12afbd4](https://github.com/genskyff/pot-plugins/commit/12afbd4)）。
+
+### 移除
+
+- Z.ai 翻译插件（`translate-zai`）的「模型」下拉移除预设 `glm-5.3`，由 `glm-5.4` 取代。已保存的 `glm-5.3` 配置仍可继续使用；改选其他模型后如需换回，请在「模型」中选择「自定义」并在「自定义模型」中填写 `glm-5.3`（`3f0486c`，@genskyff）。
+
 ## [1.33.0](https://github.com/genskyff/pot-plugins/releases/tag/1.33.0) - 2026-11-24
 
 ### 新增
