@@ -48,8 +48,8 @@ A provider stops after ${MAX_FAILURES_IN_A_ROW} failed requests in a row; failed
 show prints the distinct outputs behind a result file, by default for cases that did not pass everywhere.
 apply writes one prompt text into every plugin of that kind.
 
-API keys come from <PROVIDER>_API_KEY, for example DEEPSEEK_API_KEY. Store one with
-"fnox set DEEPSEEK_API_KEY" and start this through "mise run ab", which wraps it in "fnox exec".`;
+API keys come from <PROVIDER>_API_KEY, for example DEEPSEEK_API_KEY. Set them under [env] in
+mise.local.toml and start this through "mise run ab", which loads them.`;
 
 function fail(message) {
   console.error(message);
