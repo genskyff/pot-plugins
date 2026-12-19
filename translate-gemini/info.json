@@ -20,7 +20,7 @@
       "display": "模型",
       "type": "select",
       "options": {
-        "gemini-4-hydrogen": "gemini-4-hydrogen",
+        "gemini-helium": "gemini-helium",
         "gemini-4-neon": "gemini-4-neon",
         "custom": "自定义"
       }
@@ -36,6 +36,7 @@
       "type": "select",
       "options": {
         "omit": "默认",
+        "minimal": "minimal",
         "low": "low",
         "medium": "medium",
         "high": "high",

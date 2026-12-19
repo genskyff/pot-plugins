@@ -23,7 +23,7 @@
         "openrouter/free": "openrouter/free",
         "openai/gpt-6-luna": "openai/gpt-6-luna",
         "anthropic/claude-haiku-5.5": "anthropic/claude-haiku-5.5",
-        "google/gemini-4-hydrogen": "google/gemini-4-hydrogen",
+        "google/gemini-helium": "google/gemini-helium",
         "custom": "自定义"
       }
     },
