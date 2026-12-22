@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [1.36.0](https://github.com/genskyff/pot-plugins/releases/tag/1.36.0) - 2026-12-22
+
+### 变更
+
+- Claude 翻译与文字识别插件（`translate-claude`、`recognize-claude`）的「模型」下拉预设由 `claude-sonnet-5-5`、`claude-opus-5-5` 更新为 `claude-sonnet-5-6`、`claude-opus-5-6`（`a268ebf`，@genskyff）。
+- 默认行为有变化：`claude-sonnet-5-6` 未指定推理档位时以 `medium` 思考，此前的 5.5 为 `high`。由于「推理强度」默认是「默认」（不发送档位参数），如需保持原有的思考深度，请在「推理强度」中手动选择 `high` 等档位（`a268ebf`，@genskyff）。
+- `claude-opus-5-6` 要求 30 天数据保留，会拒绝零数据保留（ZDR）组织。ZDR 组织用户选择该模型将请求失败，请改用其他模型（`a268ebf`，@genskyff）。
+
+### 移除
+
+- Claude 翻译与文字识别插件（`translate-claude`、`recognize-claude`）的「模型」下拉移除 `claude-sonnet-5-5`、`claude-opus-5-5` 预设。已保存的 5.5 配置仍可继续使用；改选其他模型后如需换回，请在「模型」中选择「自定义」并在「自定义模型」中填写原模型名（`a268ebf`，@genskyff）。
+
 ## [1.35.0](https://github.com/genskyff/pot-plugins/releases/tag/1.35.0) - 2026-12-19
 
 ### 新增
