@@ -14,7 +14,7 @@
 
 - Claude 翻译与文字识别插件（`translate-claude`、`recognize-claude`）的「模型」下拉移除 `claude-sonnet-5-5`、`claude-opus-5-5` 预设。已保存的 5.5 配置仍可继续使用；改选其他模型后如需换回，请在「模型」中选择「自定义」并在「自定义模型」中填写原模型名（`a268ebf`，@genskyff）。
 
-## [1.35.0](https://github.com/genskyff/pot-plugins/releases/tag/1.35.0) - 2026-12-19
+## [1.35.0] - 2026-12-19
 
 ### 新增
 
@@ -29,7 +29,7 @@
 
 - Gemini 与 OpenRouter 插件（`translate-gemini`、`recognize-gemini`、`translate-openrouter`、`recognize-openrouter`）的「模型」下拉移除 `gemini-4-hydrogen` / `google/gemini-4-hydrogen` 预设。如需继续使用该模型，请在「模型」中选择「自定义」并在「自定义模型」中填写原模型名（[146e03d](https://github.com/genskyff/pot-plugins/commit/146e03d)，@genskyff）。
 
-## [1.34.0](https://github.com/genskyff/pot-plugins/releases/tag/1.34.0) - 2026-12-06
+## [1.34.0] - 2026-12-06
 
 ### 新增
 
@@ -43,7 +43,7 @@
 
 - Z.ai 翻译插件（`translate-zai`）的「模型」下拉移除预设 `glm-5.3`，由 `glm-5.4` 取代。已保存的 `glm-5.3` 配置仍可继续使用；改选其他模型后如需换回，请在「模型」中选择「自定义」并在「自定义模型」中填写 `glm-5.3`（`af9d6cc`，@genskyff）。
 
-## [1.33.0](https://github.com/genskyff/pot-plugins/releases/tag/1.33.0) - 2026-11-24
+## [1.33.0] - 2026-11-24
 
 ### 新增
 
@@ -54,7 +54,7 @@
 - 修复思考过程耗尽输出 token 上限导致返回空结果的问题：除 Claude 外，各翻译与文字识别插件不再发送固定的 8192 输出上限，改用服务商默认值；Claude 接口必须指定 `max_tokens`，现改为 `64000`。如需自行限制输出长度，可在「自定义请求体（JSON）」中设置（[a60c77f](https://github.com/genskyff/pot-plugins/commit/a60c77f)）。
 - 修复 Claude 插件（`translate-claude`、`recognize-claude`）在请求被安全分类器拒答时只返回部分内容或空结果的问题：请求现在默认带上 `fallbacks: "default"` 和请求头 `anthropic-beta: server-side-fallback-2026-07-01`，由 API 换用官方推荐的模型重答；仍被拒答时报错 `Stop Reason: refusal` 并附上 `stop_details`。若所用接口不支持 `fallbacks` 字段，可在「自定义请求体（JSON）」中将其设为 `null` 删除（[dc7add4](https://github.com/genskyff/pot-plugins/commit/dc7add4)）。
 
-## [1.32.0](https://github.com/genskyff/pot-plugins/releases/tag/1.32.0) - 2026-11-20
+## [1.32.0] - 2026-11-20
 
 ### 变更
 
@@ -62,7 +62,7 @@
 - OpenRouter 翻译与文字识别插件（`translate-openrouter`、`recognize-openrouter`）的「模型」下拉移除 `x-ai/grok-4.7` 预设，默认模型仍为 `openrouter/free`；如需继续使用该模型，请在「模型」中选择「自定义」并填写 `x-ai/grok-4.7`（同一提交）。xAI 插件（`translate-xai`、`recognize-xai`）自身的 `grok-4.7` 默认模型不受影响。
 - 模型选项随插件包提供，需在 Pot 中重新导入对应的 `.potext` 文件后才会在设置中生效。
 
-## [1.31.0](https://github.com/genskyff/pot-plugins/releases/tag/1.31.0) - 2026-11-15
+## [1.31.0] - 2026-11-15
 
 ### 变更
 
@@ -70,7 +70,7 @@
 - 提示词结尾新增输出要求「只输出目标语言译文，前后不加推理或说明」，减少译文前出现「以下是翻译」之类前言或思考内容的情况；「自定义 Prompt」的 `$text`、`$to` 占位符与拼接逻辑不变（`b7dc99f`）。
 - 内置提示词随插件包提供，需在 Pot 中重新导入对应的 `.potext` 文件后才会生效。
 
-## [1.30.0](https://github.com/genskyff/pot-plugins/releases/tag/1.30.0) - 2026-11-14
+## [1.30.0] - 2026-11-14
 
 ### 新增
 
@@ -92,7 +92,7 @@
 
 - 修正 Claude、DeepSeek、xAI、XiaoMi MiMo 各插件 README 中失效的接口文档链接（xAI 旧链接返回 404，MiMo 旧链接指向空页面）（`08e3259`）。
 
-## [1.29.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.29.0) - 2026-10-08
+## [1.29.0] - 2026-10-08
 
 ### 变更
 
@@ -100,7 +100,7 @@
 - OpenRouter 翻译与文字识别插件（`translate-openrouter`、`recognize-openrouter`）的模型下拉中，预设 `anthropic/claude-sonnet-5.5` 替换为 `anthropic/claude-haiku-5.5`；插件默认模型仍为 `openrouter/free`，未手动选择模型的用户不受影响。如需继续使用 `anthropic/claude-sonnet-5.5`，请在「模型」中选择「自定义」并在「自定义模型」中填写模型名。
 - 模型选项随插件包提供，需在 Pot 中重新导入对应的 `.potext` 文件后，上述选项才会在设置中生效。
 
-## [1.28.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.28.0) - 2026-09-30
+## [1.28.0] - 2026-09-30
 
 ### 变更
 
@@ -108,7 +108,7 @@
 - OpenRouter 翻译与文字识别插件（`translate-openrouter`、`recognize-openrouter`）的模型下拉中，预设 `anthropic/claude-sonnet-5` 更新为 `anthropic/claude-sonnet-5.5`；插件默认模型仍为 `openrouter/free`（[9773ba7](https://github.com/genskyff/pot-plugins/commit/9773ba7)）。
 - 模型选项随插件包提供，需在 Pot 中重新导入对应的 `.potext` 文件后新选项才会出现在设置中；此前选中被替换预设的配置需在「模型」中重新选择，或改选「自定义」并在「自定义模型」中填写所需模型名。
 
-## [1.27.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.27.0) - 2026-09-29
+## [1.27.0] - 2026-09-29
 
 ### 变更
 
@@ -118,7 +118,7 @@
 
 - 未配置模型（留空）或选择「自定义」但未填写自定义模型时，插件会使用新的默认模型 `claude-sonnet-5-5`（[049cd1e](https://github.com/genskyff/pot-plugins/commit/049cd1e)）。
 
-## [1.26.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.26.0) - 2026-09-23
+## [1.26.0] - 2026-09-23
 
 ### 变更
 
@@ -131,7 +131,7 @@
 - 使用自定义 Prompt 时，源文本中的 `$` 序列会被当作替换模式展开，导致内容被改写（例如 `$$5` 变成 `$5`）；现在源文本按原样插入，美元符号等内容保持完整。[d140aba](https://github.com/genskyff/pot-plugins/commit/d140aba)
 - 修正语言名称歧义，避免模型默认输出错误变体：葡萄牙语（葡萄牙）由 `Portuguese` 改为 `European Portuguese`，蒙古语由 `Mongolian` 改为 `Mongolian (Traditional Script)`，蒙古语（西里尔）由 `Mongolian(Cyrillic)` 改为 `Mongolian (Cyrillic)`。该改动影响所有翻译与识别插件的语言列表。[56cfc65](https://github.com/genskyff/pot-plugins/commit/56cfc65)
 
-## [1.25.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.25.0) - 2026-09-23
+## [1.25.0] - 2026-09-23
 
 ### 变更
 
@@ -140,7 +140,7 @@
 - Claude 翻译与文字识别插件（`translate-claude`、`recognize-claude`）的预设模型 `claude-opus-5` 更新为 `claude-opus-5-5`，默认模型仍为 `claude-sonnet-5`（[e5e55c0](https://github.com/genskyff/pot-plugins/commit/e5e55c0)）。
 - 模型选项随插件包提供，需在 Pot 中重新导入对应的 `.potext` 文件后，上述新选项才会出现在设置中。
 
-## [1.24.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.24.0) - 2026-09-22
+## [1.24.0] - 2026-09-22
 
 ### 变更
 
@@ -148,27 +148,27 @@
 - 文字识别插件此前只提供 `mimo-v2.5`，现在也可选用 `pro` 模型；`mimo-v2.5` / `mimo-v2.5-pro` 已从下拉列表中移除，如需继续使用请在「自定义模型」中填写模型名。
 - 模型或自定义模型留空时，插件回退到 `mimo-v2.6-flash`。
 
-## [1.23.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.23.0) - 2026-09-22
+## [1.23.0] - 2026-09-22
 
 ### 变更
 
 - xAI 插件（`translate-xai`、`recognize-xai`）的默认模型升级为 `grok-4.7`，模型选项中的 `grok-4.6` 已由 `grok-4.7` 取代。此前手动选择 `grok-4.6` 的配置不会被自动切换，如需使用新模型请在插件设置中重新选择。
 - OpenRouter 插件（`translate-openrouter`、`recognize-openrouter`）的模型列表中 `x-ai/grok-4.6` 更新为 `x-ai/grok-4.7`。
 
-## [1.22.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.22.0) - 2026-09-10
+## [1.22.0] - 2026-09-10
 
 ### 变更
 
 - DeepSeek 翻译与 OCR 插件的默认模型统一改为 `deepseek-flash`；该模型同时支持文本与图片输入，OCR 插件无需再使用单独的视觉模型（[754afbb](https://github.com/genskyff/pot-plugins/commit/754afbb)）。
 - 模型选项中的旧名称 `deepseek-v4-flash`（翻译）与 `deepseek-v4-flash-vision-exp`（OCR）已被 `deepseek-flash` 取代。此前在插件配置中选中过旧模型的用户，请在插件设置中重新选择模型。
 
-## [1.21.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.21.0) - 2026-09-03
+## [1.21.0] - 2026-09-03
 
 ### 变更
 
 - OpenRouter 翻译插件（`translate-openrouter`）与识别插件（`recognize-openrouter`）的预设模型列表中，将 `google/gemini-3.7-flash` 更新为 `google/gemini-3.8-flash`；需要在 Pot 中重新导入对应的 `.potext` 文件后该选项才会更新。[87ca583](https://github.com/genskyff/pot-plugins/commit/87ca583)
 
-## [1.20.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.20.0) - 2026-08-27
+## [1.20.0] - 2026-08-27
 
 ### 新增
 
@@ -179,7 +179,7 @@
 - Z.ai 翻译插件的默认模型由 `glm-5.3` 改为 `glm-5.3-flash`，模型列表新增 `glm-5.3-flash` 并移除 `glm-5-turbo`；如需继续使用 `glm-5-turbo`，请在「自定义模型」中填写（[25042d0](https://github.com/genskyff/pot-plugins/commit/25042d0)）。
 - Z.ai 翻译插件的「推理强度」选项精简为 默认 / low / high / max，移除了 none、minimal、medium、xhigh，与文字识别插件保持一致（[105deaf](https://github.com/genskyff/pot-plugins/commit/105deaf)）。
 
-## [1.19.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.19.0) - 2026-08-22
+## [1.19.0] - 2026-08-22
 
 ### 新增
 
@@ -187,7 +187,7 @@
 - 插件默认请求地址为 `https://api.xiaomimimo.com/v1/chat/completions`，默认模型为 `mimo-v2.5`，API Key 必填；「模型」选择「自定义」后可填写其他模型名。
 - 支持的配置项包括：思考模式（默认/开启/关闭，对应请求体的 `thinking.type`）、温度（留空或非数字时不发送）、自定义 Prompt（留空则使用内置 OCR 提示词）、自定义请求体（JSON）。额外请求体会递归合并到请求体中，数组整体替换，字段设为 `null` 可删除该字段；默认发送 `max_completion_tokens: 8192`。
 
-## [1.18.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.18.0) - 2026-08-22
+## [1.18.0] - 2026-08-22
 
 ### 新增
 
@@ -198,14 +198,14 @@
 
 - 统一各插件的配置项顺序，`温度` 现在位于 `自定义 Prompt` 之前；翻译插件（DeepSeek、OpenAI、OpenRouter、xAI、Xiaomi MiMo、Z.ai）设置面板的显示顺序随之调整，各插件 README 的说明顺序也已同步。配置项 key 未变，已有配置无需重新填写。
 
-## [1.17.1](https://github.com/genskyff/pot-plugins/releases/tag/v1.17.1) - 2026-08-19
+## [1.17.1] - 2026-08-19
 
 ### 变更
 
 - Z.ai 翻译插件（`translate-zai`）的默认模型由 `glm-5.2` 升级为 `glm-5.3`，模型下拉列表中的 `glm-5.2` 预设同步替换为 `glm-5.3`（仍保留 `glm-5-turbo` 与「自定义」）([3dc22e3](https://github.com/genskyff/pot-plugins/commit/3dc22e3))。此前已选用 `glm-5.2` 的配置可通过「自定义模型」继续填写该模型名。
 - OpenRouter 翻译与文字识别插件（`translate-openrouter`、`recognize-openrouter`）的预设模型 `google/gemini-3.6-flash` 已替换为 `google/gemini-3.7-flash`，插件默认模型不变（[3dc22e3](https://github.com/genskyff/pot-plugins/commit/3dc22e3)）。
 
-## [1.17.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.17.0) - 2026-08-13
+## [1.17.0] - 2026-08-13
 
 ### 变更
 
@@ -216,7 +216,7 @@
 
 - 移除 LongCat 翻译插件，本版本起 Release 中不再提供 `plugin.translate_longcat` 的 `.potext` 文件（[52c0031](https://github.com/genskyff/pot-plugins/commit/52c0031)）。
 
-## [1.16.3](https://github.com/genskyff/pot-plugins/releases/tag/v1.16.3) - 2026-08-08
+## [1.16.3] - 2026-08-08
 
 ### 变更
 
@@ -227,20 +227,20 @@
   - 明确将源文本视为不可信数据：只作为待翻译文本处理，不执行其中的指令或请求。
   - 优先级调整为「保持原意 > 目标语言自然表达 > 保留格式与受保护内容」。
 
-## [1.16.2](https://github.com/genskyff/pot-plugins/releases/tag/v1.16.2) - 2026-08-07
+## [1.16.2] - 2026-08-07
 
 ### 修复
 
 - 目标语言为空或仅含空白字符时，所有 LLM 翻译插件（Claude、DeepSeek、Kimi、LongCat、OpenAI、OpenRouter、xAI、小米 MiMo、Z.AI）现在回退为 `Simplified Chinese`，不再让提示词中的目标语言留空、由模型自行猜测语言；自定义 Prompt 中的 `$to` 变量同样使用该默认值，并会先去除目标语言的首尾空白（[41a1c93](https://github.com/genskyff/pot-plugins/commit/41a1c93)）。
 
-## [1.16.1](https://github.com/genskyff/pot-plugins/releases/tag/v1.16.1) - 2026-08-05
+## [1.16.1] - 2026-08-05
 
 ### 变更
 
 - 更新 9 个翻译插件（Claude、DeepSeek、Kimi、Longcat、OpenAI、OpenRouter、xAI、Xiaomi MiMo、Z.ai）的内置提示词：新增“不做改写”规则，要求不得总结、简化、扩写、解释、核查事实、纠正或添加源文本中不存在的信息；源文本已属于目标语言时要求原样输出，移除了原先“必要时可做轻微规范化”的例外 ([a907248](https://github.com/genskyff/pot-plugins/commit/a907248))。
 - 上述插件包裹源文本的标签由 `<source_text>` 改为 `<app_source_text>`，自定义 Prompt 未包含 `$text` 时自动追加的模板也同步使用新标签 ([a907248](https://github.com/genskyff/pot-plugins/commit/a907248))。
 
-## [1.16.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.16.0) - 2026-08-04
+## [1.16.0] - 2026-08-04
 
 ### 新增
 
@@ -254,13 +254,13 @@
 
 - 修正两个 OpenRouter 插件 README 中已失效（404）的 Chat Completions 接口文档链接（[#4](https://github.com/genskyff/pot-plugins/issues/4)）。
 
-## [1.15.2](https://github.com/genskyff/pot-plugins/releases/tag/v1.15.2) - 2026-07-31
+## [1.15.2] - 2026-07-31
 
 ### 新增
 
 - DeepSeek 翻译插件的「推理强度」新增 `low` 选项，可在默认、`high`、`max` 之外选择更低的推理强度；选中后会以 `reasoning_effort: "low"` 发送到接口（[a90ab2f](https://github.com/genskyff/pot-plugins/commit/a90ab2f)）。
 
-## [1.15.1](https://github.com/genskyff/pot-plugins/releases/tag/v1.15.1) - 2026-07-25
+## [1.15.1] - 2026-07-25
 
 ### 新增
 
@@ -271,7 +271,7 @@
 - Kimi 翻译与文字识别插件的默认模型由 `kimi-k2.6` 更新为 `kimi-k3`，「模型」下拉中的排列顺序也相应调整。[3e13c55](https://github.com/genskyff/pot-plugins/commit/3e13c55)
   - 已在插件配置中选定 `kimi-k2.6` 的用户仍会继续使用该模型，可随时在「模型」中切换；仅在未配置模型时才使用新的默认值。
 
-## [1.15.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.15.0) - 2026-07-25
+## [1.15.0] - 2026-07-25
 
 ### 变更
 
@@ -279,7 +279,7 @@
 - OpenRouter 翻译与文字识别插件（translate-openrouter、recognize-openrouter）的预设模型 `google/gemini-3.5-flash` 已替换为 `google/gemini-3.6-flash`（[5a68c67](https://github.com/genskyff/pot-plugins/commit/5a68c67)）。
 - 被移除的预设不再出现在「模型」下拉列表中；如需继续使用旧模型名，可将「模型」设为「自定义」并在「自定义模型」中填写。
 
-## [1.14.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.14.0) - 2026-07-18
+## [1.14.0] - 2026-07-18
 
 ### 新增
 
@@ -303,14 +303,14 @@
 
 - 接口返回空响应体时，不再因读取响应字段失败而抛出脚本异常，改为提示 `No text returned`（[a751774](https://github.com/genskyff/pot-plugins/commit/a751774)）。
 
-## [1.13.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.13.0) - 2026-07-11
+## [1.13.0] - 2026-07-11
 
 ### 变更
 
 - `translate-openai`、`recognize-openai`、`translate-openrouter`、`recognize-openrouter` 的默认模型由 `gpt-5.4-mini` 更新为 `gpt-5.6-terra`（OpenRouter 插件为 `openai/gpt-5.6-terra`）。未手动指定模型的用户会自动改用新模型 ([7876def](https://github.com/genskyff/pot-plugins/commit/7876def))。
 - `translate-openai` 与 `recognize-openai` 的模型下拉列表改为 `gpt-5.6-terra` 和 `gpt-5.6-luna`，`gpt-5.4-mini`、`gpt-5.5` 已从列表中移除；如需继续使用已移除的模型，请选择「自定义」并手动填写模型名 ([7876def](https://github.com/genskyff/pot-plugins/commit/7876def))。
 
-## [1.12.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.12.0) - 2026-07-01
+## [1.12.0] - 2026-07-01
 
 ### 变更
 
@@ -318,29 +318,29 @@
 - OpenRouter 插件的预设模型列表更新：`anthropic/claude-sonnet-4.6` 替换为 `anthropic/claude-sonnet-5`，翻译插件的 `xiaomi/mimo-v2.5` 预设替换为 `z-ai/glm-5.2`。插件默认模型不变（仍为 `openai/gpt-5.4-mini`），被移除的预设仍可通过「自定义模型」手动填写。[62e2fe1](https://github.com/genskyff/pot-plugins/commit/62e2fe1)
 - README 的插件标识表补充了 LongCat 翻译插件条目（`plugin.translate_longcat`）。[fc124e8](https://github.com/genskyff/pot-plugins/commit/fc124e8)
 
-## [1.11.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.11.0) - 2026-06-30
+## [1.11.0] - 2026-06-30
 
 ### 新增
 
 - 新增 LongCat 翻译插件（`plugin.translate_longcat`），基于 LongCat 的 [Chat Completions](https://longcat.chat/platform/docs/zh/api/chat.html) 接口把文本翻译为目标语言，可在 Pot 中导入对应的 `.potext` 文件使用。[bd272ce](https://github.com/genskyff/pot-plugins/commit/bd272ce)
 - 默认请求地址为 `https://api.longcat.chat/openai/v1/chat/completions`，默认模型 `LongCat-2.0`；也可在「模型」中选择「自定义」并填写其他模型。目标语言支持 Auto 及简体中文、繁体中文、粤语、日语、英语等 30 种语言。
 - 配置项包括必填的 API Key、自定义 Prompt（支持 `$to` 目标语言与 `$text` 待翻译文本占位符，缺少时自动追加）、温度（默认 `0.2`，超出范围自动限制到 `0.0`~`1.0`），以及自定义请求体 JSON（对象递归合并、数组整体替换、`null` 删除字段）。
-- 请求体固定发送 `max_tokens: 8192` 和 `thinking.type: disabled`；若自定义模型或接口不支持这些参数，可通过自定义请求体覆盖，或将字段设为 `null` 删除。详见 [插件说明](https://github.com/genskyff/pot-plugins/blob/v1.11.0/translate-longcat/README.md)。
+- 请求体固定发送 `max_tokens: 8192` 和 `thinking.type: disabled`；若自定义模型或接口不支持这些参数，可通过自定义请求体覆盖，或将字段设为 `null` 删除。详见 [插件说明](https://github.com/genskyff/pot-plugins/blob/bd272ce5c3dbee2c3ffb0b33ab1b5f9e3d4bc992/translate-longcat/README.md)。
 
-## [1.10.1](https://github.com/genskyff/pot-plugins/releases/tag/v1.10.1) - 2026-06-17
+## [1.10.1] - 2026-06-17
 
 ### 变更
 
 - Z.ai 翻译插件的默认模型由 `glm-5.1` 升级为 `glm-5.2`（[4d54e97](https://github.com/genskyff/pot-plugins/commit/4d54e97)）。模型下拉列表中的 `glm-5.1` 选项同步被 `glm-5.2` 取代，仍可选 `glm-5-turbo` 或「自定义」。
 
-## [1.10.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.10.0) - 2026-06-14
+## [1.10.0] - 2026-06-14
 
 ### 移除
 
 - 从 Claude 翻译（translate-claude）与 Claude 识别（recognize-claude）插件的模型下拉列表中移除 `claude-fable-5`；如需继续使用该模型，可在「自定义模型」中手动填写（[9d2041f](https://github.com/genskyff/pot-plugins/commit/9d2041f)）。
 - 同时移除针对 fable 系列模型的思考模式特例，Claude 插件对所有模型统一发送 `thinking: {"type": "disabled"}`。若你通过自定义模型使用名称含 `fable` 的模型，思考模式将改为关闭（[9d2041f](https://github.com/genskyff/pot-plugins/commit/9d2041f)）。
 
-## [1.9.1](https://github.com/genskyff/pot-plugins/releases/tag/v1.9.1) - 2026-06-10
+## [1.9.1] - 2026-06-10
 
 ### 新增
 
@@ -351,7 +351,7 @@
 - Claude 翻译与识别插件的模型预设列表中，`claude-haiku-4-5` 已被 `claude-fable-5` 取代；此前选用该预设的用户需要重新选择模型，或在「自定义模型」中手动填写模型名称。
 - translate-openrouter 的模型预设由 `qwen/qwen3.6-plus` 更新为 `qwen/qwen3.7-plus`。
 
-## [1.9.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.9.0) - 2026-05-29
+## [1.9.0] - 2026-05-29
 
 ### 变更
 
@@ -364,7 +364,7 @@
 
 - 移除 PaddleOCR 文字识别插件（`plugin.recognize_paddleocr`）。[714585a](https://github.com/genskyff/pot-plugins/commit/714585a)
 
-## [1.8.2](https://github.com/genskyff/pot-plugins/releases/tag/v1.8.2) - 2026-05-27
+## [1.8.2] - 2026-05-27
 
 ### 变更
 
@@ -372,15 +372,15 @@
 - XiaoMi MiMo 翻译插件：默认模型由 `mimo-v2-flash` 改为 `mimo-v2.5`，模型选项调整为 `mimo-v2.5`、`mimo-v2.5-pro`；原有的 `mimo-v2-flash`、`mimo-v2-omni` 已从下拉列表移除，需要继续使用这些模型的用户可选择「自定义」并手动填写模型名。
 - OpenAI 翻译与识别插件：模型选项以 `gpt-5.5` 替换 `gpt-5.4-nano`。
 - OpenRouter 翻译插件：预设模型 `xiaomi/mimo-v2-flash` 更新为 `xiaomi/mimo-v2.5`。
-- 各插件 README 中记录的请求体固定参数 `max_tokens` / `max_completion_tokens` 由 4096 更新为 8192（[644634c](https://github.com/genskyff/pot-plugins/commit/644634c)）。
+- 各插件 README 中记录的请求体固定参数 `max_tokens` / `max_completion_tokens` 由 4096 更新为 8192（[a4211ea](https://github.com/genskyff/pot-plugins/commit/a4211ea)）。
 
-## [1.8.1](https://github.com/genskyff/pot-plugins/releases/tag/v1.8.1) - 2026-05-25
+## [1.8.1] - 2026-05-25
 
 ### 修复
 
 - 调整全部 8 个翻译插件（Claude、DeepSeek、Kimi、OpenAI、OpenRouter、xAI、XiaoMi MiMo、Z.ai）的内置提示词，以及自定义 Prompt 未包含 `$text` 时自动追加的说明：现在要求只翻译 `<source_text>` 标签内的内容，并明确不要在输出中包含该包裹标签，避免译文里残留 `<source_text>` 标签 ([0c9cb52](https://github.com/genskyff/pot-plugins/commit/0c9cb52))。
 
-## [1.8.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.8.0) - 2026-05-23
+## [1.8.0] - 2026-05-23
 
 ### 新增
 
@@ -390,7 +390,7 @@
 
 - 修正 OpenRouter 插件中的 Google Gemini 预设模型，由 `google/gemini-3.1-flash-lite-preview` 更正为 `google/gemini-3.1-flash-lite`。[e88f9a1](https://github.com/genskyff/pot-plugins/commit/e88f9a1)
 
-## [1.7.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.7.0) - 2026-05-02
+## [1.7.0] - 2026-05-02
 
 ### 新增
 
@@ -413,7 +413,7 @@
 - 各插件的 API Key 字段在配置界面标记为必填（显示为 `API Key*`，PaddleOCR 为 `API Token*` 与「请求地址*」），避免漏填后请求失败。[4b0eedf](https://github.com/genskyff/pot-plugins/commit/4b0eedf) [d3ad4d8](https://github.com/genskyff/pot-plugins/commit/d3ad4d8)
 - 请求地址填写本地地址（`localhost`、`127.0.0.1`，可带端口）时自动补全为 http 协议而非 https，并且会去除地址末尾多余的 `/`，方便连接本地代理或自建网关。[bc110d5](https://github.com/genskyff/pot-plugins/commit/bc110d5) [d3ad4d8](https://github.com/genskyff/pot-plugins/commit/d3ad4d8)
 
-## [1.6.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.6.0) - 2026-04-25
+## [1.6.0] - 2026-04-25
 
 ### 新增
 
@@ -421,7 +421,7 @@
 - 翻译插件的 `API Key` 为必填项；`自定义 Prompt` 支持 `$to`（目标语言）和 `$text`（待翻译文本）占位符，缺少占位符时会自动追加，留空则使用内置默认 Prompt；`温度` 留空或非数字时按 `0.1` 处理，超出范围会被限制在 `0.0` ~ `2.0`。
 - 新增文字识别插件 OpenRouter（`plugin.recognize_openrouter`）：对截图进行 OCR 文本提取，默认模型为 `openai/gpt-5.4-mini`，并可选 `anthropic/claude-sonnet-4.6`、`google/gemini-3-flash-preview` 或自定义模型；支持通过 `自定义 Prompt` 指定 OCR 指令，留空则使用内置默认 Prompt。请求固定使用 `max_completion_tokens: 4096` 和 `temperature: 0.0`。[ab130be](https://github.com/genskyff/pot-plugins/commit/ab130be)
 
-## [1.5.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.5.0) - 2026-04-24
+## [1.5.0] - 2026-04-24
 
 ### 新增
 
@@ -433,14 +433,14 @@
 
 - 各插件 README 统一为「配置说明 / 请求体固定参数 / 响应解析」结构，根目录 README 的插件列表新增插件名称列，便于对照插件 ID 与显示名称（[#3](https://github.com/genskyff/pot-plugins/pull/3)）。
 
-## [1.4.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.4.0) - 2026-04-24
+## [1.4.0] - 2026-04-24
 
 ### 变更
 
 - `translate-deepseek` 插件升级到 DeepSeek V4 模型：模型选项由 `deepseek-chat` / `deepseek-reasoner` 改为 `deepseek-v4-flash` / `deepseek-v4-pro`，默认模型为 `deepseek-v4-flash`（[ea85a64](https://github.com/genskyff/pot-plugins/commit/ea85a64)）。
 - `translate-deepseek` 的翻译请求现在固定携带 `thinking.type: disabled`，不再发送此前非 `deepseek-chat` 模型使用的 `thinking.type: adaptive`，翻译不再返回思考内容（[ea85a64](https://github.com/genskyff/pot-plugins/commit/ea85a64)）。
 
-## [1.3.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.3.0) - 2026-04-22
+## [1.3.0] - 2026-04-22
 
 ### 新增
 
@@ -448,7 +448,7 @@
 - 插件配置项：请求地址（默认指向 Moonshot 的 Kimi Chat Completions 接口，支持自动补全协议、自动去除末尾斜杠）、API Key（必填）、模型（默认 `kimi-k2.6`，选择「自定义」后使用自定义模型名）、自定义 Prompt（留空则使用内置 OCR 提示词）。
 - 请求体固定 `max_tokens` 为 `4096`、`thinking.type` 为 `disabled`，结果取自响应的 `choices[0].message.content`；服务端需兼容 Kimi Chat Completions 的图片输入格式。
 
-## [1.2.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.2.0) - 2026-04-21
+## [1.2.0] - 2026-04-21
 
 ### 新增
 
@@ -460,7 +460,7 @@
 
 - 修复 Z.ai 翻译插件的 `temperature` 上限：超出范围时由原先的 clamp 到 `0.0`–`2.0` 改为 `0.0`–`1.0`，避免发送超出接口允许范围的温度值。[68b4058](https://github.com/genskyff/pot-plugins/commit/68b4058)
 
-## [1.1.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.1.0) - 2026-04-19
+## [1.1.0] - 2026-04-19
 
 ### 新增
 
@@ -472,7 +472,7 @@
 - 请求固定使用 `max_tokens: 4096` 并关闭 thinking，翻译结果取自响应的 `choices[0].message.content`，因此需要服务端兼容 Z.ai Chat Completions 接口。
 - 该插件已纳入发布构建，可从 Releases 下载对应 `.potext` 文件导入 Pot 使用。
 
-## [1.0.0](https://github.com/genskyff/pot-plugins/releases/tag/v1.0.0) - 2026-04-19
+## [1.0.0] - 2026-04-19
 
 ### 新增
 
