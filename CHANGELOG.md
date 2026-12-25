@@ -6,34 +6,34 @@
 
 ### 变更
 
-- Claude 翻译与文字识别插件（`translate-claude`、`recognize-claude`）的「模型」下拉预设由 `claude-sonnet-5-5`、`claude-opus-5-5` 更新为 `claude-sonnet-5-6`、`claude-opus-5-6`（`a268ebf`，@genskyff）。
-- 默认行为有变化：`claude-sonnet-5-6` 未指定推理档位时以 `medium` 思考，此前的 5.5 为 `high`。由于「推理强度」默认是「默认」（不发送档位参数），如需保持原有的思考深度，请在「推理强度」中手动选择 `high` 等档位（`a268ebf`，@genskyff）。
-- `claude-opus-5-6` 要求 30 天数据保留，会拒绝零数据保留（ZDR）组织。ZDR 组织用户选择该模型将请求失败，请改用其他模型（`a268ebf`，@genskyff）。
+- Claude 翻译与文字识别插件（`translate-claude`、`recognize-claude`）的「模型」下拉预设由 `claude-sonnet-5-5`、`claude-opus-5-5` 更新为 `claude-sonnet-5-6`、`claude-opus-5-6`（`a268ebf`）。
+- 默认行为有变化：`claude-sonnet-5-6` 未指定推理档位时以 `medium` 思考，此前的 5.5 为 `high`。由于「推理强度」默认是「默认」（不发送档位参数），如需保持原有的思考深度，请在「推理强度」中手动选择 `high` 等档位（`a268ebf`）。
+- `claude-opus-5-6` 要求 30 天数据保留，会拒绝零数据保留（ZDR）组织。ZDR 组织用户选择该模型将请求失败，请改用其他模型（`a268ebf`）。
 
 ### 移除
 
-- Claude 翻译与文字识别插件（`translate-claude`、`recognize-claude`）的「模型」下拉移除 `claude-sonnet-5-5`、`claude-opus-5-5` 预设。已保存的 5.5 配置仍可继续使用；改选其他模型后如需换回，请在「模型」中选择「自定义」并在「自定义模型」中填写原模型名（`a268ebf`，@genskyff）。
+- Claude 翻译与文字识别插件（`translate-claude`、`recognize-claude`）的「模型」下拉移除 `claude-sonnet-5-5`、`claude-opus-5-5` 预设。已保存的 5.5 配置仍可继续使用；改选其他模型后如需换回，请在「模型」中选择「自定义」并在「自定义模型」中填写原模型名（`a268ebf`）。
 
 ## [1.35.0] - 2026-12-19
 
 ### 新增
 
-- Gemini 翻译与文字识别插件（`translate-gemini`、`recognize-gemini`）的「推理强度」下拉新增 `minimal` 选项，适用于支持该档位的 `gemini-helium`；`gemini-4-neon` 不支持该档位（[146e03d](https://github.com/genskyff/pot-plugins/commit/146e03d)，@genskyff）。
+- Gemini 翻译与文字识别插件（`translate-gemini`、`recognize-gemini`）的「推理强度」下拉新增 `minimal` 选项，适用于支持该档位的 `gemini-helium`；`gemini-4-neon` 不支持该档位（[146e03d](https://github.com/genskyff/pot-plugins/commit/146e03d)）。
 
 ### 变更
 
-- Gemini 翻译与文字识别插件（`translate-gemini`、`recognize-gemini`）的默认模型由 `gemini-4-hydrogen` 改为 `gemini-helium`；OpenRouter 翻译与文字识别插件（`translate-openrouter`、`recognize-openrouter`）的模型预设由 `google/gemini-4-hydrogen` 改为 `google/gemini-helium`（[146e03d](https://github.com/genskyff/pot-plugins/commit/146e03d)，@genskyff）。
-- 本轮换用后默认行为有变化：`gemini-helium` 在未指定时以 `high` 档位思考，而 `gemini-4-hydrogen` 此前为 `medium`。由于「推理强度」默认是「默认」（不发送 `thinking_level`），如需降低消耗或延迟，请在「推理强度」中选择 `minimal`、`low`、`medium` 等档位（[146e03d](https://github.com/genskyff/pot-plugins/commit/146e03d)，@genskyff）。
+- Gemini 翻译与文字识别插件（`translate-gemini`、`recognize-gemini`）的默认模型由 `gemini-4-hydrogen` 改为 `gemini-helium`；OpenRouter 翻译与文字识别插件（`translate-openrouter`、`recognize-openrouter`）的模型预设由 `google/gemini-4-hydrogen` 改为 `google/gemini-helium`（[146e03d](https://github.com/genskyff/pot-plugins/commit/146e03d)）。
+- 本轮换用后默认行为有变化：`gemini-helium` 在未指定时以 `high` 档位思考，而 `gemini-4-hydrogen` 此前为 `medium`。由于「推理强度」默认是「默认」（不发送 `thinking_level`），如需降低消耗或延迟，请在「推理强度」中选择 `minimal`、`low`、`medium` 等档位（[146e03d](https://github.com/genskyff/pot-plugins/commit/146e03d)）。
 
 ### 移除
 
-- Gemini 与 OpenRouter 插件（`translate-gemini`、`recognize-gemini`、`translate-openrouter`、`recognize-openrouter`）的「模型」下拉移除 `gemini-4-hydrogen` / `google/gemini-4-hydrogen` 预设。如需继续使用该模型，请在「模型」中选择「自定义」并在「自定义模型」中填写原模型名（[146e03d](https://github.com/genskyff/pot-plugins/commit/146e03d)，@genskyff）。
+- Gemini 与 OpenRouter 插件（`translate-gemini`、`recognize-gemini`、`translate-openrouter`、`recognize-openrouter`）的「模型」下拉移除 `gemini-4-hydrogen` / `google/gemini-4-hydrogen` 预设。如需继续使用该模型，请在「模型」中选择「自定义」并在「自定义模型」中填写原模型名（[146e03d](https://github.com/genskyff/pot-plugins/commit/146e03d)）。
 
 ## [1.34.0] - 2026-12-06
 
 ### 新增
 
-- Z.ai 翻译与文字识别插件（`translate-zai`、`recognize-zai`）的「模型」下拉新增预设 `glm-5.4`；默认模型仍为 `glm-5.3-flash`（`af9d6cc`，@genskyff）。
+- Z.ai 翻译与文字识别插件（`translate-zai`、`recognize-zai`）的「模型」下拉新增预设 `glm-5.4`；默认模型仍为 `glm-5.3-flash`（`af9d6cc`）。
 
 ### 变更
 
@@ -41,7 +41,7 @@
 
 ### 移除
 
-- Z.ai 翻译插件（`translate-zai`）的「模型」下拉移除预设 `glm-5.3`，由 `glm-5.4` 取代。已保存的 `glm-5.3` 配置仍可继续使用；改选其他模型后如需换回，请在「模型」中选择「自定义」并在「自定义模型」中填写 `glm-5.3`（`af9d6cc`，@genskyff）。
+- Z.ai 翻译插件（`translate-zai`）的「模型」下拉移除预设 `glm-5.3`，由 `glm-5.4` 取代。已保存的 `glm-5.3` 配置仍可继续使用；改选其他模型后如需换回，请在「模型」中选择「自定义」并在「自定义模型」中填写 `glm-5.3`（`af9d6cc`）。
 
 ## [1.33.0] - 2026-11-24
 
