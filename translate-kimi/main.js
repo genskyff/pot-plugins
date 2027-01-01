@@ -103,7 +103,7 @@ async function translate(text, from, to, options) {
     throw 'API key is required';
   }
 
-  const DEFAULT_MODEL = 'kimi-k3';
+  const DEFAULT_MODEL = 'kimi-k3.2-flash';
   model = model?.trim() || DEFAULT_MODEL;
   if (model === 'custom') {
     model = customModel?.trim() || DEFAULT_MODEL;
