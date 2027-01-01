@@ -1,7 +1,5 @@
 # Changelog
 
-## [Unreleased]
-
 ## [1.36.0](https://github.com/genskyff/pot-plugins/releases/tag/1.36.0) - 2026-12-22
 
 ### 变更
