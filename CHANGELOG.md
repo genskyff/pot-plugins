@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.37.0](https://github.com/genskyff/pot-plugins/releases/tag/1.37.0) - 2027-01-01
+
+### 变更
+
+- Kimi 翻译与文字识别插件移除 `kimi-k3` 预设，仅保留 `kimi-k3.2-flash`（默认）和 `kimi-k3.1-pro`。已保存的模型配置和「自定义」入口保持不变（[0322cfc](https://github.com/genskyff/pot-plugins/commit/0322cfc)）。
+
 ## [1.36.0](https://github.com/genskyff/pot-plugins/releases/tag/1.36.0) - 2026-12-22
 
 ### 变更
